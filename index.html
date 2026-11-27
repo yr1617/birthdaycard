@@ -70,47 +70,49 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 46px;
+      height: clamp(34px, 6vw, 46px);
       z-index: 40;
       pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='46' viewBox='0 0 84 46'%3E%3Cpath d='M0,0 H84 V25 Q73.5,44 63,25 Q52.5,44 42,25 Q31.5,44 21,25 Q10.5,44 0,25 Z' fill='%23ffffff' stroke='%23f49ec3' stroke-width='1.6'/%3E%3Cpath d='M0,19 Q10.5,34 21,19 Q31.5,34 42,19 Q52.5,34 63,19 Q73.5,34 84,19' fill='none' stroke='%23ffd1e5' stroke-width='2' stroke-dasharray='2.5,3'/%3E%3Cpath d='M42,13 C40,10 36,11 36,14 C36,17 42,21 42,21 C42,21 48,17 48,14 C48,11 44,10 42,13 Z' fill='%23ff94c2'/%3E%3Ccircle cx='21' cy='16' r='2.2' fill='%23ffc2dc'/%3E%3Ccircle cx='63' cy='16' r='2.2' fill='%23ffc2dc'/%3E%3Cpath d='M36,4 L42,8 L36,12 Z M48,4 L42,8 L48,12 Z' fill='%23ff7eb6'/%3E%3Ccircle cx='42' cy='8' r='2.2' fill='%23ff4d97'/%3E%3C/svg%3E");
       background-repeat: repeat-x;
       background-position: top left;
+      background-size: auto 100%;
       filter: drop-shadow(0 3px 4px rgba(230, 92, 156, 0.14));
     }
 
-    /* 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 */
+    /* 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 (모바일에서도 동일 구도 유지) */
     .right-strawberry-border {
       position: fixed;
       top: 0;
       right: 0;
-      width: 28px;
+      width: clamp(18px, 4vw, 28px);
       height: 100vh;
       z-index: 35;
       pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cline x1='14' y1='0' x2='14' y2='48' stroke='%23f7a8ca' stroke-width='2' stroke-dasharray='3,3'/%3E%3Cpath d='M14,10 C8,10 6,16 8,22 C10,26 14,29 14,29 C14,29 18,26 20,22 C22,16 20,10 14,10 Z' fill='%23ff6b9d' stroke='%23d63b72' stroke-width='1.3'/%3E%3Cpath d='M9,10 L14,14 L19,10 L16.5,7.5 L14,10 L11.5,7.5 Z' fill='%237ed957'/%3E%3Ccircle cx='11.5' cy='16' r='1' fill='%23fff6b3'/%3E%3Ccircle cx='16.5' cy='17' r='1' fill='%23fff6b3'/%3E%3Ccircle cx='14' cy='22' r='1' fill='%23fff6b3'/%3E%3Cpath d='M14,35 L15.2,37.8 L18,39 L15.2,40.2 L14,43 L12.8,40.2 L10,39 L12.8,37.8 Z' fill='%23ffe066'/%3E%3C/svg%3E");
       background-repeat: repeat-y;
+      background-size: 100% auto;
     }
 
     /* 물결 모양 스캘럽(Scalloped) 레이스 테두리 순백색 직사각형 카드 박스 */
     .scallop-white-card {
       position: relative;
       background-color: #ffffff;
-      border-radius: 26px;
+      border-radius: clamp(20px, 4vw, 26px);
       /* 스캘럽 물결 도트 레이스 외곽선 구현 */
       border: 3px dashed #f59ec4;
       box-shadow:
-        0 0 0 6px #ffffff,
-        0 0 0 10px #fad1e4,
-        0 20px 45px rgba(226, 108, 160, 0.22);
+        0 0 0 5px #ffffff,
+        0 0 0 9px #fad1e4,
+        0 18px 40px rgba(226, 108, 160, 0.22);
     }
 
     /* 스캘럽 반원 프릴 상하단 포인트 */
     .scallop-white-card::before {
       content: "";
       position: absolute;
-      inset: -12px;
-      border-radius: 34px;
+      inset: -10px;
+      border-radius: clamp(26px, 5vw, 34px);
       border: 4px dotted #ffffff;
       pointer-events: none;
     }
@@ -127,21 +129,30 @@
          0px  6px 12px rgba(230, 109, 163, 0.35);
     }
 
-    /* 촛불 불꽃 일렁임 애니메이션 */
+    /* 촛불 불꽃 일렁임 애니메이션 (심지 꼭대기 좌표 (0,0) 기준으로 제자리 일렁임) */
     @keyframes candleFlicker {
       0%, 100% {
-        transform: scale(1) rotate(-2deg);
-        opacity: 0.95;
+        transform: scaleX(1) scaleY(1) skewX(-2deg);
+        opacity: 0.96;
+      }
+      25% {
+        transform: scaleX(0.95) scaleY(1.06) skewX(2deg);
+        opacity: 1;
       }
       50% {
-        transform: scale(1.08, 0.93) rotate(2deg);
+        transform: scaleX(1.04) scaleY(0.94) skewX(-1.5deg);
+        opacity: 0.93;
+      }
+      75% {
+        transform: scaleX(0.97) scaleY(1.04) skewX(1.5deg);
         opacity: 1;
       }
     }
 
-    .candle-flame {
-      transform-origin: center bottom;
-      animation: candleFlicker 0.85s infinite ease-in-out;
+    .candle-flame-inner {
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: candleFlicker 0.9s infinite ease-in-out;
     }
 
     /* 캐릭터 둥실둥실 애니메이션 */
@@ -150,7 +161,7 @@
         transform: translateY(0px) rotate(0deg);
       }
       50% {
-        transform: translateY(-7px) rotate(1deg);
+        transform: translateY(-6px) rotate(1deg);
       }
     }
 
@@ -168,6 +179,28 @@
       transform: scale(0.96);
     }
 
+    /* 모바일 및 데스크톱에서 카드 우측 하단 모서리에 비율에 맞게 겹쳐지는 캐릭터 반응형 위치 */
+    .character-corner-pos {
+      position: absolute;
+      bottom: clamp(-46px, -6vw, -34px);
+      right: clamp(-14px, -5vw, -120px);
+      z-index: 20;
+    }
+
+    @media (min-width: 768px) {
+      .character-corner-pos {
+        bottom: -48px;
+        right: -115px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .character-corner-pos {
+        bottom: -52px;
+        right: -140px;
+      }
+    }
+
     /* 로컬 파일 보안 에러 시 폴백용 multiply 블렌드 */
     .character-multiply-fallback {
       mix-blend-mode: multiply;
@@ -179,7 +212,7 @@
         transform: translateY(0);
       }
       50% {
-        transform: translateY(6px);
+        transform: translateY(5px);
       }
     }
 
@@ -187,32 +220,10 @@
       animation: bounceArrow 1.8s infinite ease-in-out;
     }
 
-    /* Y2K 88x31 미니 픽셀 배지 */
-    .pixel-badge {
-      width: 100px;
-      height: 36px;
-      border: 2px solid #eba0c2;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.15;
-      box-shadow: inset 0 0 0 1px #ffffff, 0 2px 5px rgba(235, 160, 194, 0.25);
-      user-select: none;
-      transition: transform 0.15s ease;
-    }
-
-    .pixel-badge:hover {
-      transform: translateY(-2px) scale(1.04);
-    }
-
     /* 편지 본문 줄간격 및 가독성 */
     .letter-content p {
-      margin-bottom: 1.2rem;
-      line-height: 1.95;
+      margin-bottom: 1.15rem;
+      line-height: 1.9;
       word-break: keep-all;
     }
 
@@ -241,8 +252,8 @@
   <!-- 상단 고정 하트 & 리본 핑크 레이스 프릴 보더 -->
   <div class="top-lace-frill" aria-hidden="true"></div>
 
-  <!-- 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 -->
-  <div class="right-strawberry-border hidden sm:block" aria-hidden="true"></div>
+  <!-- 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 (모바일/PC 공통 표시) -->
+  <div class="right-strawberry-border" aria-hidden="true"></div>
 
   <!-- 축하 꽃가루 파티클 캔버스 -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -250,45 +261,45 @@
   <!-- =================================================================
        1. 첫 화면 (히어로 섹션): 인터랙티브 딸기 생일 케이크 + 우측 하단 캐릭터
        ================================================================= -->
-  <section id="hero-section" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-8 pt-16 pb-12">
-    <div class="relative w-full max-w-[580px] flex flex-col items-center">
+  <section id="hero-section" class="relative min-h-screen w-full flex flex-col items-center justify-center pl-4 pr-7 sm:px-10 pt-14 pb-20 sm:pb-16">
+    <div class="relative w-full max-w-[560px] flex flex-col items-center">
 
       <!-- 중앙 순백색 스캘럽 레이스 카드 박스 -->
-      <div class="scallop-white-card w-full px-6 sm:px-10 py-8 sm:py-10 text-center z-10">
+      <div class="scallop-white-card w-full px-5 sm:px-10 py-7 sm:py-10 pb-14 sm:pb-11 text-center z-10">
 
         <!-- 상단 레트로 날짜 & 환영 문구 -->
-        <div class="inline-flex items-center gap-2 bg-[#ffe8f2] border border-[#f5a3c7] text-[#c73c78] text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 shadow-xs">
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#ffe8f2] border border-[#f5a3c7] text-[#c73c78] text-[11px] sm:text-sm font-bold px-3.5 sm:px-4 py-1 rounded-full mb-3 shadow-xs">
           <span>🎀 2026.11.27</span>
           <span>·</span>
           <span>SPECIAL BIRTHDAY CARD 🎀</span>
         </div>
 
         <!-- Y2K 생일 축하 타이틀 -->
-        <div class="relative inline-block mb-3">
-          <h1 class="font-y2k-logo y2k-outline-text text-3xl sm:text-5xl leading-tight select-none">
+        <div class="relative inline-block mb-2.5 sm:mb-3">
+          <h1 class="font-y2k-logo y2k-outline-text text-[28px] sm:text-5xl leading-tight select-none">
             Happy Birthday<br />
-            <span class="text-2xl sm:text-4xl">Seolae!</span>
+            <span class="text-[22px] sm:text-4xl">Seolae!</span>
           </h1>
           <!-- 타이틀 옆 반짝이는 파스텔 별 장식 -->
-          <svg class="w-12 h-11 absolute -top-2 -right-8 pointer-events-none" viewBox="0 0 60 50" fill="none">
+          <svg class="w-9 h-9 sm:w-12 sm:h-11 absolute -top-2 -right-6 sm:-right-8 pointer-events-none" viewBox="0 0 60 50" fill="none">
             <path d="M22 6 L25 14 L34 15 L27 20 L29 29 L22 24 L15 29 L17 20 L10 15 L19 14 Z" fill="#FFF59D" stroke="#F7D060" stroke-width="1.3"/>
             <path d="M44 16 L46 21 L52 22 L47 25 L48 31 L44 28 L40 31 L41 25 L36 22 L42 21 Z" fill="#FFF9C4" stroke="#F7D060" stroke-width="1.3"/>
           </svg>
         </div>
 
-        <p class="font-poor-story text-base sm:text-lg text-[#7d4e62] mb-3">
+        <p class="font-poor-story text-[15px] sm:text-lg text-[#7d4e62] mb-2.5 sm:mb-3">
           김설애 선배님의 생일을 진심으로 축하드립니다! ✨
         </p>
 
         <!-- 촛불 안내 배지 -->
-        <div id="candle-status-badge" class="inline-block bg-[#fff6fa] border border-pink-300 text-pink-600 text-xs font-bold px-3.5 py-1 rounded-full mb-2 transition-all duration-300">
+        <div id="candle-status-badge" class="inline-block bg-[#fff6fa] border border-pink-300 text-pink-600 text-[11px] sm:text-xs font-bold px-3 sm:px-3.5 py-1 rounded-full mb-2 transition-all duration-300">
           ✨ 케이크나 버튼을 클릭해 촛불을 불어주세요! ✨
         </div>
 
         <!-- 인터랙티브 딸기 생일 케이크 일러스트 -->
         <div id="cake-interactive" role="button" tabindex="0" aria-label="생일 케이크 촛불 불기"
-             class="my-2 flex justify-center cursor-pointer transform transition-transform duration-300 hover:scale-105 active:scale-95 select-none">
-          <svg class="w-[210px] sm:w-[250px] h-auto drop-shadow-[0_10px_16px_rgba(226,108,160,0.22)]" viewBox="0 0 360 305" fill="none" xmlns="http://www.w3.org/2000/svg">
+             class="my-1.5 sm:my-2 flex justify-center cursor-pointer transform transition-transform duration-300 hover:scale-105 active:scale-95 select-none">
+          <svg class="w-[185px] sm:w-[245px] h-auto drop-shadow-[0_10px_16px_rgba(226,108,160,0.22)]" viewBox="0 0 360 305" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- 부드러운 파스텔 후광 -->
             <circle cx="180" cy="170" r="118" fill="#FFEAF2" fill-opacity="0.65" />
             <path d="M55 92 L59 102 L69 106 L59 110 L55 120 L51 110 L41 106 L51 102 Z" fill="#FFE066" stroke="#E5989B" stroke-width="1.5"/>
@@ -325,70 +336,76 @@
               <path d="M229 102 L234 105 L239 102" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
             </g>
 
-            <!-- 생일 촛불 3개 -->
+            <!-- 생일 촛불 3개 (불꽃 밑둥 (0, 0)을 심지 꼭대기 좌표에 정확히 고정!) -->
+            <!-- 왼쪽 촛불: 중심 x=150.5, 심지 꼭대기 y=67 -->
             <g>
               <rect x="145" y="74" width="11" height="36" rx="4" fill="#FFF3B0" stroke="#23181C" stroke-width="2.5"/>
               <path d="M145 84 L156 89 M145 95 L156 100" stroke="#FF759F" stroke-width="2.5"/>
               <line x1="150.5" y1="74" x2="150.5" y2="67" stroke="#23181C" stroke-width="2"/>
-              <g class="candle-flame" data-flame>
-                <path d="M150.5 46 C156 54 157 62 150.5 66 C144 62 145 54 150.5 46 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
-                <path d="M150.5 53 C153 57 153.5 61 150.5 63.5 C147.5 61 148 57 150.5 53 Z" fill="#FFF3B0"/>
+              <g transform="translate(150.5, 67)" data-flame>
+                <g class="candle-flame-inner">
+                  <path d="M0 -21 C5.5 -13 6.5 -5 0 -1 C-6.5 -5 -5.5 -13 0 -21 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                  <path d="M0 -14 C2.5 -10 3 -6 0 -3.5 C-3 -6 -2.5 -10 0 -14 Z" fill="#FFF3B0"/>
+                </g>
               </g>
             </g>
+            <!-- 가운데 촛불: 중심 x=180, 심지 꼭대기 y=57 -->
             <g>
               <rect x="174.5" y="64" width="11" height="38" rx="4" fill="#BDE0FE" stroke="#23181C" stroke-width="2.5"/>
               <path d="M174.5 74 L185.5 79 M174.5 85 L185.5 90" stroke="#FF759F" stroke-width="2.5"/>
               <line x1="180" y1="64" x2="180" y2="57" stroke="#23181C" stroke-width="2"/>
-              <g class="candle-flame" data-flame>
-                <path d="M180 35 C186 44 187 52 180 56 C173 52 174 44 180 35 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
-                <path d="M180 42 C182.5 47 183 51 180 53.5 C177 51 177.5 47 180 42 Z" fill="#FFF3B0"/>
+              <g transform="translate(180, 57)" data-flame>
+                <g class="candle-flame-inner" style="animation-delay: -0.3s;">
+                  <path d="M0 -22 C6 -13 7 -5 0 -1 C-7 -5 -6 -13 0 -22 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                  <path d="M0 -15 C2.5 -10 3 -6 0 -3.5 C-3 -6 -2.5 -10 0 -15 Z" fill="#FFF3B0"/>
+                </g>
               </g>
             </g>
+            <!-- 오른쪽 촛불: 중심 x=209.5, 심지 꼭대기 y=67 -->
             <g>
               <rect x="204" y="74" width="11" height="36" rx="4" fill="#FFC8DD" stroke="#23181C" stroke-width="2.5"/>
               <path d="M204 84 L215 89 M204 95 L215 100" stroke="#7CCDF5" stroke-width="2.5"/>
               <line x1="209.5" y1="74" x2="209.5" y2="67" stroke="#23181C" stroke-width="2"/>
-              <g class="candle-flame" data-flame>
-                <path d="M209.5 46 C215 54 216 62 209.5 66 C203 62 204 54 209.5 46 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
-                <path d="M209.5 53 C212 57 212.5 61 209.5 63.5 C206.5 61 207 57 209.5 53 Z" fill="#FFF3B0"/>
+              <g transform="translate(209.5, 67)" data-flame>
+                <g class="candle-flame-inner" style="animation-delay: -0.6s;">
+                  <path d="M0 -21 C5.5 -13 6.5 -5 0 -1 C-6.5 -5 -5.5 -13 0 -21 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                  <path d="M0 -14 C2.5 -10 3 -6 0 -3.5 C-3 -6 -2.5 -10 0 -14 Z" fill="#FFF3B0"/>
+                </g>
               </g>
             </g>
           </svg>
         </div>
 
         <!-- 촛불 불기 & 꽃가루 액션 버튼 -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-2">
           <button id="blow-candle-btn" type="button"
-            class="px-4 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-bold shadow-sm border-2 border-white transition active:scale-95 cursor-pointer">
+            class="px-3.5 sm:px-4 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-bold shadow-sm border-2 border-white transition active:scale-95 cursor-pointer">
             🕯️ 촛불 불기
           </button>
           <button id="confetti-btn" type="button"
-            class="px-4 py-2 rounded-full bg-white hover:bg-pink-50 text-pink-600 text-xs sm:text-sm font-bold shadow-sm border-2 border-pink-300 transition active:scale-95 cursor-pointer">
+            class="px-3.5 sm:px-4 py-2 rounded-full bg-white hover:bg-pink-50 text-pink-600 text-xs sm:text-sm font-bold shadow-sm border-2 border-pink-300 transition active:scale-95 cursor-pointer">
             🎉 축하 꽃가루 터뜨리기
           </button>
         </div>
 
         <!-- 하단: 아래로 스크롤해서 편지 읽기 안내 버튼 -->
-        <div class="mt-6 pt-4 border-t border-dashed border-pink-200">
+        <div class="mt-5 sm:mt-6 pt-4 border-t border-dashed border-pink-200 flex justify-center md:justify-center pr-16 sm:pr-20 md:pr-0">
           <a href="#letter-section"
-             class="scroll-cue-btn inline-flex items-center gap-2 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border-2 border-[#f49ec3] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xs transition">
+             class="scroll-cue-btn inline-flex items-center gap-1.5 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border-2 border-[#f49ec3] font-bold text-[11px] sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs transition">
             <span>아래로 스크롤해서 편지 읽기 ↓</span>
           </a>
         </div>
       </div>
 
       <!-- ===============================================================
-           우측 하단 캐릭터 배치:
-           중앙 흰색 카드 박스 우측 하단 경계선에 겹치도록 배치.
-           GitHub Pages에서 같은 폴더의 character.png를 불러오며,
-           외곽 흰색 배경만 정밀 제거(Flood-Fill)하여 내부 흰색(팬티/생크림)은 보존!
+           우측 하단 캐릭터 배치 (PC & 모바일 동일하게 카드 우측 하단에 겹침)
            =============================================================== -->
       <div id="character-container"
-           class="character-wrapper mt-4 md:mt-0 md:absolute md:-bottom-12 md:-right-28 lg:-right-36 z-20 flex flex-col items-center md:items-end select-none"
+           class="character-wrapper character-corner-pos flex flex-col items-end select-none"
            title="캐릭터를 클릭해보세요!">
         <!-- 축하 말풍선 -->
         <div id="character-speech"
-             class="mb-1.5 mr-2 bg-white border-2 border-[#23181C] px-3.5 py-1.5 rounded-2xl text-xs sm:text-[13px] font-bold text-[#23181C] shadow-[3px_3px_0_#f59ec4] whitespace-nowrap transition-transform duration-200">
+             class="mb-1 mr-1 sm:mr-2 bg-white border-2 border-[#23181C] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-2xl text-[10px] sm:text-[13px] font-bold text-[#23181C] shadow-[2px_2px_0_#f59ec4] sm:shadow-[3px_3px_0_#f59ec4] whitespace-nowrap transition-transform duration-200">
           설애 선배님 생일 축하해요~! 🎂💕
         </div>
 
@@ -397,7 +414,7 @@
           id="character-img"
           src="character.png"
           alt="생일 축하 캐릭터"
-          class="w-[180px] sm:w-[210px] md:w-[235px] h-auto block drop-shadow-[0_6px_12px_rgba(226,108,160,0.22)]"
+          class="w-[105px] sm:w-[155px] md:w-[215px] lg:w-[235px] h-auto block drop-shadow-[0_6px_12px_rgba(226,108,160,0.22)]"
         />
       </div>
 
@@ -407,25 +424,25 @@
   <!-- =================================================================
        2. 두 번째 화면 (스크롤 시 나오는 생일 편지 섹션)
        ================================================================= -->
-  <section id="letter-section" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-8 pt-16 pb-24">
-    <div class="w-full max-w-[600px] flex flex-col items-center">
+  <section id="letter-section" class="relative min-h-screen w-full flex flex-col items-center justify-center pl-4 pr-7 sm:px-10 pt-16 pb-24">
+    <div class="w-full max-w-[580px] flex flex-col items-center">
 
       <!-- 중앙 순백색 스캘럽 레이스 카드 박스 -->
-      <article class="scallop-white-card w-full px-6 sm:px-11 py-9 sm:py-12 z-10">
+      <article class="scallop-white-card w-full px-5 sm:px-11 py-8 sm:py-12 z-10">
 
         <!-- 편지 상단 헤더 & 날짜 표시 (2026.11.27) -->
-        <header class="text-center border-b-2 border-dashed border-pink-200 pb-5 mb-7">
-          <div class="inline-block bg-[#ffe8f2] text-[#c73c78] border border-[#f5a3c7] text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+        <header class="text-center border-b-2 border-dashed border-pink-200 pb-4 sm:pb-5 mb-6 sm:mb-7">
+          <div class="inline-block bg-[#ffe8f2] text-[#c73c78] border border-[#f5a3c7] text-[11px] sm:text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
             📅 2026.11.27
           </div>
-          <h2 class="font-poor-story text-2xl sm:text-3xl font-bold text-[#d44684]">
+          <h2 class="font-poor-story text-xl sm:text-3xl font-bold text-[#d44684]">
             💌 사랑하는 설애 선배님께 💌
           </h2>
         </header>
 
         <!-- 편지 본문 (요청하신 원문 토씨 하나 틀리지 않고 정확히 기재) -->
-        <div class="letter-content text-[15px] sm:text-[16.5px] text-[#4a323c] font-medium">
-          <p class="font-bold text-[#d44684] text-lg sm:text-xl">
+        <div class="letter-content text-[14px] sm:text-[16.5px] text-[#4a323c] font-medium">
+          <p class="font-bold text-[#d44684] text-base sm:text-xl">
             설애 선배님 생일 축하드려요!!!
           </p>
 
@@ -450,43 +467,18 @@
           </p>
 
           <!-- 보내는 사람 서명 -->
-          <div class="mt-8 pt-5 border-t border-dashed border-pink-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <span class="text-xs font-bold text-pink-400">2026.11.27 금요일 · Happy Birthday!</span>
+          <div class="mt-7 sm:mt-8 pt-4 sm:pt-5 border-t border-dashed border-pink-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <span class="text-[11px] sm:text-xs font-bold text-pink-400">2026.11.27 금요일 · Happy Birthday!</span>
             <p class="!mb-0 font-gaegu text-2xl sm:text-3xl font-bold text-[#d44684] text-right">
-              &#8203;- 라인후배 예린
+              - 라인후배 예린
             </p>
           </div>
         </div>
 
-        <!-- Y2K 레트로 감성 미니 픽셀 배지 / 스탬프 장식 -->
-        <div class="mt-9 pt-6 border-t-2 border-dashed border-pink-100 flex flex-col items-center">
-          <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
-            <div class="pixel-badge bg-[#ffe8f2] text-[#c73e7a] border-[#f49ec3]">
-              <span>♥ 2026.11.27 ♥</span>
-              <span class="text-[9px] font-normal">HAPPY B-DAY</span>
-            </div>
-            <div class="pixel-badge bg-[#e3f4ff] text-[#28749c] border-[#8ccdf0]">
-              <span>★ MIRIM DESIGN ★</span>
-              <span class="text-[9px] font-normal">SEOLAE LINE</span>
-            </div>
-            <div class="pixel-badge bg-[#fff8dc] text-[#996b1d] border-[#edd074]">
-              <span>FROM YERIN</span>
-              <span class="text-[9px] font-normal">JS STUDY MEMORIES</span>
-            </div>
-            <div class="pixel-badge bg-[#f3e8ff] text-[#7743a8] border-[#c9a6f0]">
-              <span>LOVE &amp; RESPECT</span>
-              <span class="text-[9px] font-normal">FOREVER FAN</span>
-            </div>
-          </div>
-
-          <!-- 레트로 스탬프 -->
-          <div class="border border-pink-300 bg-pink-50/80 px-3.5 py-1 rounded text-[9px] font-extrabold tracking-widest text-pink-400 uppercase text-center leading-tight mb-5">
-            SPECIAL BIRTHDAY EDITION<br />FOR KIM SEOLAE
-          </div>
-
-          <!-- 맨 위 케이크로 돌아가기 버튼 -->
+        <!-- 맨 위 케이크로 돌아가기 버튼 (불필요한 뱃지/네모박스 5개 제거 완료) -->
+        <div class="mt-7 pt-5 border-t-2 border-dashed border-pink-100 flex justify-center">
           <a href="#hero-section"
-             class="inline-flex items-center gap-1.5 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border border-[#f49ec3] font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-xs transition">
+             class="inline-flex items-center gap-1.5 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border border-[#f49ec3] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xs transition">
             <span>맨 위 케이크로 돌아가기 ↑</span>
           </a>
         </div>
