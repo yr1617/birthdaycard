@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 김설애 선배님! (2026.11.27)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 한글 감성 폰트(Gowun Dodum, Poor Story, Gaegu) & 영문 Y2K 로고 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Pacifico&family=Poor+Story&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-bg-base: #ffeef5;
+      --pink-gingham-a: rgba(255, 198, 223, 0.48);
+      --pink-gingham-b: rgba(255, 255, 255, 0.75);
+      --pink-lace: #f59ec4;
+      --pink-accent: #e65c9c;
+      --ink-brown: #4d333e;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Gowun Dodum', sans-serif;
+      color: var(--ink-brown);
+      background-color: var(--pink-bg-base);
+      overflow-x: hidden;
+      /* 파스텔 핑크 깅엄 체크 무늬 배경 패턴 */
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--pink-gingham-a) 0px,
+          var(--pink-gingham-a) 38px,
+          var(--pink-gingham-b) 38px,
+          var(--pink-gingham-b) 76px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          var(--pink-gingham-a) 0px,
+          var(--pink-gingham-a) 38px,
+          var(--pink-gingham-b) 38px,
+          var(--pink-gingham-b) 76px
+        );
+      background-attachment: fixed;
+      background-blend-mode: multiply;
+    }
+
+    .font-y2k-logo {
+      font-family: 'Pacifico', 'Fredoka', cursive;
+    }
+
+    .font-gaegu {
+      font-family: 'Gaegu', cursive;
+    }
+
+    .font-poor-story {
+      font-family: 'Poor Story', cursive;
+    }
+
+    /* 상단 고정 하트 & 리본 핑크 레이스 프릴 보더 */
+    .top-lace-frill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+      z-index: 40;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='46' viewBox='0 0 84 46'%3E%3Cpath d='M0,0 H84 V25 Q73.5,44 63,25 Q52.5,44 42,25 Q31.5,44 21,25 Q10.5,44 0,25 Z' fill='%23ffffff' stroke='%23f49ec3' stroke-width='1.6'/%3E%3Cpath d='M0,19 Q10.5,34 21,19 Q31.5,34 42,19 Q52.5,34 63,19 Q73.5,34 84,19' fill='none' stroke='%23ffd1e5' stroke-width='2' stroke-dasharray='2.5,3'/%3E%3Cpath d='M42,13 C40,10 36,11 36,14 C36,17 42,21 42,21 C42,21 48,17 48,14 C48,11 44,10 42,13 Z' fill='%23ff94c2'/%3E%3Ccircle cx='21' cy='16' r='2.2' fill='%23ffc2dc'/%3E%3Ccircle cx='63' cy='16' r='2.2' fill='%23ffc2dc'/%3E%3Cpath d='M36,4 L42,8 L36,12 Z M48,4 L42,8 L48,12 Z' fill='%23ff7eb6'/%3E%3Ccircle cx='42' cy='8' r='2.2' fill='%23ff4d97'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: top left;
+      filter: drop-shadow(0 3px 4px rgba(230, 92, 156, 0.14));
+    }
+
+    /* 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 */
+    .right-strawberry-border {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 28px;
+      height: 100vh;
+      z-index: 35;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cline x1='14' y1='0' x2='14' y2='48' stroke='%23f7a8ca' stroke-width='2' stroke-dasharray='3,3'/%3E%3Cpath d='M14,10 C8,10 6,16 8,22 C10,26 14,29 14,29 C14,29 18,26 20,22 C22,16 20,10 14,10 Z' fill='%23ff6b9d' stroke='%23d63b72' stroke-width='1.3'/%3E%3Cpath d='M9,10 L14,14 L19,10 L16.5,7.5 L14,10 L11.5,7.5 Z' fill='%237ed957'/%3E%3Ccircle cx='11.5' cy='16' r='1' fill='%23fff6b3'/%3E%3Ccircle cx='16.5' cy='17' r='1' fill='%23fff6b3'/%3E%3Ccircle cx='14' cy='22' r='1' fill='%23fff6b3'/%3E%3Cpath d='M14,35 L15.2,37.8 L18,39 L15.2,40.2 L14,43 L12.8,40.2 L10,39 L12.8,37.8 Z' fill='%23ffe066'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+    }
+
+    /* 물결 모양 스캘럽(Scalloped) 레이스 테두리 순백색 직사각형 카드 박스 */
+    .scallop-white-card {
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 26px;
+      /* 스캘럽 물결 도트 레이스 외곽선 구현 */
+      border: 3px dashed #f59ec4;
+      box-shadow:
+        0 0 0 6px #ffffff,
+        0 0 0 10px #fad1e4,
+        0 20px 45px rgba(226, 108, 160, 0.22);
+    }
+
+    /* 스캘럽 반원 프릴 상하단 포인트 */
+    .scallop-white-card::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 34px;
+      border: 4px dotted #ffffff;
+      pointer-events: none;
+    }
+
+    /* 파스텔 윤곽선 Y2K 타이틀 */
+    .y2k-outline-text {
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 #e66da3,
+         2px -2px 0 #e66da3,
+        -2px  2px 0 #e66da3,
+         2px  2px 0 #e66da3,
+         0px  3px 0 #cf4c87,
+         0px  6px 12px rgba(230, 109, 163, 0.35);
+    }
+
+    /* 촛불 불꽃 일렁임 애니메이션 */
+    @keyframes candleFlicker {
+      0%, 100% {
+        transform: scale(1) rotate(-2deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(1.08, 0.93) rotate(2deg);
+        opacity: 1;
+      }
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: candleFlicker 0.85s infinite ease-in-out;
+    }
+
+    /* 캐릭터 둥실둥실 애니메이션 */
+    @keyframes characterFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1deg);
+      }
+    }
+
+    .character-wrapper {
+      animation: characterFloat 3.2s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .character-wrapper:hover {
+      transform: scale(1.04) translateY(-5px);
+    }
+
+    .character-wrapper:active {
+      transform: scale(0.96);
+    }
+
+    /* 로컬 파일 보안 에러 시 폴백용 multiply 블렌드 */
+    .character-multiply-fallback {
+      mix-blend-mode: multiply;
+    }
+
+    /* 스크롤 유도 애니메이션 */
+    @keyframes bounceArrow {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    .scroll-cue-btn {
+      animation: bounceArrow 1.8s infinite ease-in-out;
+    }
+
+    /* Y2K 88x31 미니 픽셀 배지 */
+    .pixel-badge {
+      width: 100px;
+      height: 36px;
+      border: 2px solid #eba0c2;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      box-shadow: inset 0 0 0 1px #ffffff, 0 2px 5px rgba(235, 160, 194, 0.25);
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .pixel-badge:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* 편지 본문 줄간격 및 가독성 */
+    .letter-content p {
+      margin-bottom: 1.2rem;
+      line-height: 1.95;
+      word-break: keep-all;
+    }
+
+    /* 플로팅 하트 이펙트 */
+    @keyframes floatHeartUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-95px) scale(1.35);
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatHeartUp 1.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- 상단 고정 하트 & 리본 핑크 레이스 프릴 보더 -->
+  <div class="top-lace-frill" aria-hidden="true"></div>
+
+  <!-- 우측 끝 반짝이는 딸기 아이콘 세로 보더 장식 -->
+  <div class="right-strawberry-border hidden sm:block" aria-hidden="true"></div>
+
+  <!-- 축하 꽃가루 파티클 캔버스 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- =================================================================
+       1. 첫 화면 (히어로 섹션): 인터랙티브 딸기 생일 케이크 + 우측 하단 캐릭터
+       ================================================================= -->
+  <section id="hero-section" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-8 pt-16 pb-12">
+    <div class="relative w-full max-w-[580px] flex flex-col items-center">
+
+      <!-- 중앙 순백색 스캘럽 레이스 카드 박스 -->
+      <div class="scallop-white-card w-full px-6 sm:px-10 py-8 sm:py-10 text-center z-10">
+
+        <!-- 상단 레트로 날짜 & 환영 문구 -->
+        <div class="inline-flex items-center gap-2 bg-[#ffe8f2] border border-[#f5a3c7] text-[#c73c78] text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 shadow-xs">
+          <span>🎀 2026.11.27</span>
+          <span>·</span>
+          <span>SPECIAL BIRTHDAY CARD 🎀</span>
+        </div>
+
+        <!-- Y2K 생일 축하 타이틀 -->
+        <div class="relative inline-block mb-3">
+          <h1 class="font-y2k-logo y2k-outline-text text-3xl sm:text-5xl leading-tight select-none">
+            Happy Birthday<br />
+            <span class="text-2xl sm:text-4xl">Seolae!</span>
+          </h1>
+          <!-- 타이틀 옆 반짝이는 파스텔 별 장식 -->
+          <svg class="w-12 h-11 absolute -top-2 -right-8 pointer-events-none" viewBox="0 0 60 50" fill="none">
+            <path d="M22 6 L25 14 L34 15 L27 20 L29 29 L22 24 L15 29 L17 20 L10 15 L19 14 Z" fill="#FFF59D" stroke="#F7D060" stroke-width="1.3"/>
+            <path d="M44 16 L46 21 L52 22 L47 25 L48 31 L44 28 L40 31 L41 25 L36 22 L42 21 Z" fill="#FFF9C4" stroke="#F7D060" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <p class="font-poor-story text-base sm:text-lg text-[#7d4e62] mb-3">
+          김설애 선배님의 생일을 진심으로 축하드립니다! ✨
+        </p>
+
+        <!-- 촛불 안내 배지 -->
+        <div id="candle-status-badge" class="inline-block bg-[#fff6fa] border border-pink-300 text-pink-600 text-xs font-bold px-3.5 py-1 rounded-full mb-2 transition-all duration-300">
+          ✨ 케이크나 버튼을 클릭해 촛불을 불어주세요! ✨
+        </div>
+
+        <!-- 인터랙티브 딸기 생일 케이크 일러스트 -->
+        <div id="cake-interactive" role="button" tabindex="0" aria-label="생일 케이크 촛불 불기"
+             class="my-2 flex justify-center cursor-pointer transform transition-transform duration-300 hover:scale-105 active:scale-95 select-none">
+          <svg class="w-[210px] sm:w-[250px] h-auto drop-shadow-[0_10px_16px_rgba(226,108,160,0.22)]" viewBox="0 0 360 305" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 부드러운 파스텔 후광 -->
+            <circle cx="180" cy="170" r="118" fill="#FFEAF2" fill-opacity="0.65" />
+            <path d="M55 92 L59 102 L69 106 L59 110 L55 120 L51 110 L41 106 L51 102 Z" fill="#FFE066" stroke="#E5989B" stroke-width="1.5"/>
+            <path d="M304 86 L307 94 L315 97 L307 100 L304 108 L301 100 L293 97 L301 94 Z" fill="#FFE066" stroke="#E5989B" stroke-width="1.5"/>
+
+            <!-- 하늘색 케이크 접시 -->
+            <ellipse cx="180" cy="272" rx="145" ry="25" fill="#7CCDF5" stroke="#23181C" stroke-width="3.5"/>
+            <ellipse cx="180" cy="267" rx="124" ry="17" fill="#B5E6FF" stroke="#23181C" stroke-width="2"/>
+
+            <!-- 1단 케이크 시트 -->
+            <path d="M74 192 H286 V256 C286 266 238 273 180 273 C122 273 74 266 74 256 V192 Z" fill="#FCE373" stroke="#23181C" stroke-width="3.5"/>
+            <path d="M74 224 Q127 232 180 224 Q233 232 286 224 V238 Q233 246 180 238 Q127 246 74 238 Z" fill="#FFFDF9" stroke="#23181C" stroke-width="2.5"/>
+            <circle cx="105" cy="232" r="4" fill="#FF759F"/>
+            <circle cx="142" cy="234" r="4" fill="#FF759F"/>
+            <circle cx="180" cy="232" r="4" fill="#FF759F"/>
+            <circle cx="218" cy="234" r="4" fill="#FF759F"/>
+            <circle cx="255" cy="232" r="4" fill="#FF759F"/>
+
+            <!-- 1단 위 생크림 -->
+            <path d="M70 190 C70 180 118 174 180 174 C242 174 290 180 290 190 C290 202 278 212 268 212 C258 212 254 200 244 200 C234 200 230 215 218 215 C206 215 202 201 190 201 C178 201 174 216 162 216 C150 216 146 201 134 201 C122 201 118 214 106 214 C94 214 90 201 80 201 C73 201 70 196 70 190 Z" fill="#FFFFFF" stroke="#23181C" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- 2단 케이크 시트 -->
+            <path d="M106 128 H254 V182 C254 189 221 194 180 194 C139 194 106 189 106 182 V128 Z" fill="#FFB8D2" stroke="#23181C" stroke-width="3.5"/>
+            <!-- 2단 위 생크림 -->
+            <path d="M102 126 C102 118 136 113 180 113 C224 113 258 118 258 126 C258 136 248 145 239 145 C230 145 226 135 217 135 C208 135 204 147 194 147 C184 147 180 135 170 135 C160 135 156 147 146 147 C136 147 132 135 123 135 C114 135 110 144 105 144 C102 144 102 133 102 126 Z" fill="#FFFFFF" stroke="#23181C" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- 싱싱한 딸기 토핑 -->
+            <g stroke="#23181C" stroke-width="2.5">
+              <path d="M126 118 C119 118 116 110 120 103 C123 98 129 98 132 103 C136 110 133 118 126 118 Z" fill="#E63946"/>
+              <path d="M121 102 L126 105 L131 102" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M180 116 C172 116 169 107 173 99 C176 93 184 93 187 99 C191 107 188 116 180 116 Z" fill="#E63946"/>
+              <path d="M174 98 L180 102 L186 98" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M234 118 C227 118 224 110 228 103 C231 98 237 98 240 103 C244 110 241 118 234 118 Z" fill="#E63946"/>
+              <path d="M229 102 L234 105 L239 102" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 생일 촛불 3개 -->
+            <g>
+              <rect x="145" y="74" width="11" height="36" rx="4" fill="#FFF3B0" stroke="#23181C" stroke-width="2.5"/>
+              <path d="M145 84 L156 89 M145 95 L156 100" stroke="#FF759F" stroke-width="2.5"/>
+              <line x1="150.5" y1="74" x2="150.5" y2="67" stroke="#23181C" stroke-width="2"/>
+              <g class="candle-flame" data-flame>
+                <path d="M150.5 46 C156 54 157 62 150.5 66 C144 62 145 54 150.5 46 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                <path d="M150.5 53 C153 57 153.5 61 150.5 63.5 C147.5 61 148 57 150.5 53 Z" fill="#FFF3B0"/>
+              </g>
+            </g>
+            <g>
+              <rect x="174.5" y="64" width="11" height="38" rx="4" fill="#BDE0FE" stroke="#23181C" stroke-width="2.5"/>
+              <path d="M174.5 74 L185.5 79 M174.5 85 L185.5 90" stroke="#FF759F" stroke-width="2.5"/>
+              <line x1="180" y1="64" x2="180" y2="57" stroke="#23181C" stroke-width="2"/>
+              <g class="candle-flame" data-flame>
+                <path d="M180 35 C186 44 187 52 180 56 C173 52 174 44 180 35 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                <path d="M180 42 C182.5 47 183 51 180 53.5 C177 51 177.5 47 180 42 Z" fill="#FFF3B0"/>
+              </g>
+            </g>
+            <g>
+              <rect x="204" y="74" width="11" height="36" rx="4" fill="#FFC8DD" stroke="#23181C" stroke-width="2.5"/>
+              <path d="M204 84 L215 89 M204 95 L215 100" stroke="#7CCDF5" stroke-width="2.5"/>
+              <line x1="209.5" y1="74" x2="209.5" y2="67" stroke="#23181C" stroke-width="2"/>
+              <g class="candle-flame" data-flame>
+                <path d="M209.5 46 C215 54 216 62 209.5 66 C203 62 204 54 209.5 46 Z" fill="#FF9F1C" stroke="#23181C" stroke-width="1.8"/>
+                <path d="M209.5 53 C212 57 212.5 61 209.5 63.5 C206.5 61 207 57 209.5 53 Z" fill="#FFF3B0"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 촛불 불기 & 꽃가루 액션 버튼 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2">
+          <button id="blow-candle-btn" type="button"
+            class="px-4 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-bold shadow-sm border-2 border-white transition active:scale-95 cursor-pointer">
+            🕯️ 촛불 불기
+          </button>
+          <button id="confetti-btn" type="button"
+            class="px-4 py-2 rounded-full bg-white hover:bg-pink-50 text-pink-600 text-xs sm:text-sm font-bold shadow-sm border-2 border-pink-300 transition active:scale-95 cursor-pointer">
+            🎉 축하 꽃가루 터뜨리기
+          </button>
+        </div>
+
+        <!-- 하단: 아래로 스크롤해서 편지 읽기 안내 버튼 -->
+        <div class="mt-6 pt-4 border-t border-dashed border-pink-200">
+          <a href="#letter-section"
+             class="scroll-cue-btn inline-flex items-center gap-2 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border-2 border-[#f49ec3] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xs transition">
+            <span>아래로 스크롤해서 편지 읽기 ↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           우측 하단 캐릭터 배치:
+           중앙 흰색 카드 박스 우측 하단 경계선에 겹치도록 배치.
+           GitHub Pages에서 같은 폴더의 character.png를 불러오며,
+           외곽 흰색 배경만 정밀 제거(Flood-Fill)하여 내부 흰색(팬티/생크림)은 보존!
+           =============================================================== -->
+      <div id="character-container"
+           class="character-wrapper mt-4 md:mt-0 md:absolute md:-bottom-12 md:-right-28 lg:-right-36 z-20 flex flex-col items-center md:items-end select-none"
+           title="캐릭터를 클릭해보세요!">
+        <!-- 축하 말풍선 -->
+        <div id="character-speech"
+             class="mb-1.5 mr-2 bg-white border-2 border-[#23181C] px-3.5 py-1.5 rounded-2xl text-xs sm:text-[13px] font-bold text-[#23181C] shadow-[3px_3px_0_#f59ec4] whitespace-nowrap transition-transform duration-200">
+          설애 선배님 생일 축하해요~! 🎂💕
+        </div>
+
+        <!-- 원본 캐릭터 이미지 (character.png) -->
+        <img
+          id="character-img"
+          src="character.png"
+          alt="생일 축하 캐릭터"
+          class="w-[180px] sm:w-[210px] md:w-[235px] h-auto block drop-shadow-[0_6px_12px_rgba(226,108,160,0.22)]"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================================================
+       2. 두 번째 화면 (스크롤 시 나오는 생일 편지 섹션)
+       ================================================================= -->
+  <section id="letter-section" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-8 pt-16 pb-24">
+    <div class="w-full max-w-[600px] flex flex-col items-center">
+
+      <!-- 중앙 순백색 스캘럽 레이스 카드 박스 -->
+      <article class="scallop-white-card w-full px-6 sm:px-11 py-9 sm:py-12 z-10">
+
+        <!-- 편지 상단 헤더 & 날짜 표시 (2026.11.27) -->
+        <header class="text-center border-b-2 border-dashed border-pink-200 pb-5 mb-7">
+          <div class="inline-block bg-[#ffe8f2] text-[#c73c78] border border-[#f5a3c7] text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+            📅 2026.11.27
+          </div>
+          <h2 class="font-poor-story text-2xl sm:text-3xl font-bold text-[#d44684]">
+            💌 사랑하는 설애 선배님께 💌
+          </h2>
+        </header>
+
+        <!-- 편지 본문 (요청하신 원문 토씨 하나 틀리지 않고 정확히 기재) -->
+        <div class="letter-content text-[15px] sm:text-[16.5px] text-[#4a323c] font-medium">
+          <p class="font-bold text-[#d44684] text-lg sm:text-xl">
+            설애 선배님 생일 축하드려요!!!
+          </p>
+
+          <p>
+            1학년 때 함께 동아리실에서 전공 공부하던 게 엊그제 같은데, 벌써 이렇게 시간이 지났다는 게 믿기지가 않아요... 요즘 2학년 디자인과는 산업기사 준비와 과제 때문에 너무너무 바쁜데, 1년 전 선배님도 똑같이 고생하셨을 거라고 생각하니까 요즘 선배님 생각이 정말 많이 나는 것 같아요ㅜㅜ
+          </p>
+
+          <p>
+            1학년 때에도 선배님을 보면서 정말 대단하시다고 생각했는데, 제가 2학년이 되어 보니 더더욱 어떻게 그렇게 후배들에게 잘 알려주시고 전공에 대해서도 아는 게 많으셨을까 하는 생각이 들어요.
+          </p>
+
+          <p>
+            어느새 미림 탈출이 코앞으로 다가오셨네요!!! 이제 이전만큼 자주 만날 수 없게 되는 건 정말 아쉽지만ㅜㅜ 그동안 너무 고생하셨고, 진심으로 축하드린다는 말씀을 전하고 싶어요!!! 선배님은 정말 능력 있으시고 주변 사람들도 잘 챙기시는 분이니까, 어느 곳에서 어떤 일을 하시든 정말정말 잘 되실 거라고 생각해요!! 졸업 후에도 자주 연락했으면 좋겠고, 항상 멀리서 응원할게요!!
+          </p>
+
+          <p>
+            1학년 때부터 제 라인 선배로 계셔 주시면서 이것저것 알려주시고 항상 힘이 되어 주셔서 정말 감사합니다!! JS 스터디도 그렇고, 특히 선배님 덕분에 미림에서의 1학년이 너무 즐거웠어요. 그때의 기억 덕분에 지금도 힘을 얻으면서 학교생활을 잘하고 있는 것 같아요!!
+          </p>
+
+          <p>
+            다시 한번 생일 축하드리고, 오늘 금요일인데 맛있는 거 많이 드시고 재밌게 노셨으면 좋겠어요~!! 존경하고 사랑합니다!!
+          </p>
+
+          <!-- 보내는 사람 서명 -->
+          <div class="mt-8 pt-5 border-t border-dashed border-pink-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <span class="text-xs font-bold text-pink-400">2026.11.27 금요일 · Happy Birthday!</span>
+            <p class="!mb-0 font-gaegu text-2xl sm:text-3xl font-bold text-[#d44684] text-right">
+              &#8203;- 라인후배 예린
+            </p>
+          </div>
+        </div>
+
+        <!-- Y2K 레트로 감성 미니 픽셀 배지 / 스탬프 장식 -->
+        <div class="mt-9 pt-6 border-t-2 border-dashed border-pink-100 flex flex-col items-center">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+            <div class="pixel-badge bg-[#ffe8f2] text-[#c73e7a] border-[#f49ec3]">
+              <span>♥ 2026.11.27 ♥</span>
+              <span class="text-[9px] font-normal">HAPPY B-DAY</span>
+            </div>
+            <div class="pixel-badge bg-[#e3f4ff] text-[#28749c] border-[#8ccdf0]">
+              <span>★ MIRIM DESIGN ★</span>
+              <span class="text-[9px] font-normal">SEOLAE LINE</span>
+            </div>
+            <div class="pixel-badge bg-[#fff8dc] text-[#996b1d] border-[#edd074]">
+              <span>FROM YERIN</span>
+              <span class="text-[9px] font-normal">JS STUDY MEMORIES</span>
+            </div>
+            <div class="pixel-badge bg-[#f3e8ff] text-[#7743a8] border-[#c9a6f0]">
+              <span>LOVE &amp; RESPECT</span>
+              <span class="text-[9px] font-normal">FOREVER FAN</span>
+            </div>
+          </div>
+
+          <!-- 레트로 스탬프 -->
+          <div class="border border-pink-300 bg-pink-50/80 px-3.5 py-1 rounded text-[9px] font-extrabold tracking-widest text-pink-400 uppercase text-center leading-tight mb-5">
+            SPECIAL BIRTHDAY EDITION<br />FOR KIM SEOLAE
+          </div>
+
+          <!-- 맨 위 케이크로 돌아가기 버튼 -->
+          <a href="#hero-section"
+             class="inline-flex items-center gap-1.5 bg-[#ffeaf3] hover:bg-[#ffd6e8] text-[#cf427f] border border-[#f49ec3] font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-xs transition">
+            <span>맨 위 케이크로 돌아가기 ↑</span>
+          </a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+
+  <script>
+    /**
+     * 1. character.png 외곽 흰색 배경 자동 제거 (Edge-Aware Flood Fill + Multiply 폴백)
+     * - 이미지 테두리(가장자리)에서 연결된 순백색 영역만 투명하게 지워서
+     *   캐릭터 내부의 하얀 생크림이나 하얀 옷/팬티는 그대로 선명하게 보존합니다.
+     * - 로컬 file:// 환경에서 CORS/Tainted Canvas 보안 에러가 발생할 경우
+     *   자동으로 mix-blend-mode: multiply 클래스로 전환해 흰색 배경을 투명하게 합성합니다.
+     */
+    (function setupCharacterBackgroundRemoval() {
+      const charImg = document.getElementById('character-img');
+      if (!charImg) return;
+
+      function removeOuterWhiteBackground(imgEl) {
+        try {
+          if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
+
+          const canvas = document.createElement('canvas');
+          const w = imgEl.naturalWidth;
+          const h = imgEl.naturalHeight;
+          canvas.width = w;
+          canvas.height = h;
+
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(imgEl, 0, 0);
+
+          // 보안 에러(SecurityError) 테스트 지점
+          const imageData = ctx.getImageData(0, 0, w, h);
+          const data = imageData.data;
+          const visited = new Uint8Array(w * h);
+
+          // 흰색에 가까운 픽셀 판별 (안티앨리어싱 경계 포함)
+          const isNearWhite = (idx) => {
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const a = data[idx + 3];
+            if (a < 20) return true;
+            return r >= 238 && g >= 238 && b >= 238;
+          };
+
+          // BFS 큐 (4방향 플러드 필로 바깥쪽 흰색 배경만 탐색)
+          const queue = new Int32Array(w * h);
+          let head = 0;
+          let tail = 0;
+
+          const enqueueIfWhite = (x, y) => {
+            const pos = y * w + x;
+            if (visited[pos]) return;
+            visited[pos] = 1;
+            if (isNearWhite(pos * 4)) {
+              queue[tail++] = pos;
+            }
+          };
+
+          // 이미지 상하좌우 테두리 픽셀들을 시작점으로 추가
+          for (let x = 0; x < w; x++) {
+            enqueueIfWhite(x, 0);
+            enqueueIfWhite(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            enqueueIfWhite(0, y);
+            enqueueIfWhite(w - 1, y);
+          }
+
+          while (head < tail) {
+            const pos = queue[head++];
+            const pIdx = pos * 4;
+            data[pIdx + 3] = 0; // 배경 픽셀 완전 투명화
+
+            const x = pos % w;
+            const y = (pos - x) / w;
+
+            if (x > 0) enqueueIfWhite(x - 1, y);
+            if (x < w - 1) enqueueIfWhite(x + 1, y);
+            if (y > 0) enqueueIfWhite(x, y - 1);
+            if (y < h - 1) enqueueIfWhite(x, y + 1);
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+          // 무한 루프 방지를 위해 onload 핸들러 해제 후 투명 PNG 데이터 적용
+          imgEl.onload = null;
+          imgEl.src = canvas.toDataURL('image/png');
+        } catch (err) {
+          // 로컬 file:// 프로토콜 등에서 getImageData 보안 제한 시 multiply 폴백 적용
+          imgEl.classList.add('character-multiply-fallback');
+        }
+      }
+
+      if (charImg.complete && charImg.naturalWidth > 0) {
+        removeOuterWhiteBackground(charImg);
+      } else {
+        charImg.addEventListener('load', () => removeOuterWhiteBackground(charImg), { once: true });
+      }
+    })();
+
+    /**
+     * 2. 축하 꽃가루(Confetti) 파티클 시스템
+     */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    const pastelPalette = ['#ff85bc', '#ffd166', '#7ccdf5', '#ff5c9e', '#cdb4db', '#ffafcc'];
+
+    function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, count = 85) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: 6 + Math.random() * 6,
+          color: pastelPalette[Math.floor(Math.random() * pastelPalette.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.22,
+          alpha: 1,
+          shape: Math.random() > 0.4 ? 'rect' : 'heart'
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rotation += p.rotationSpeed;
+        p.alpha -= 0.011;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        } else {
+          const s = p.size * 0.55;
+          confettiCtx.beginPath();
+          confettiCtx.moveTo(0, s * 0.4);
+          confettiCtx.bezierCurveTo(-s, -s * 0.5, -s * 1.5, s * 0.6, 0, s * 1.5);
+          confettiCtx.bezierCurveTo(s * 1.5, s * 0.6, s, -s * 0.5, 0, s * 0.4);
+          confettiCtx.fill();
+        }
+        confettiCtx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter((p) => p.alpha > 0 && p.y < confettiCanvas.height + 40);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /**
+     * 3. 첫 화면 딸기 케이크 촛불 인터랙션
+     */
+    const cakeInteractive = document.getElementById('cake-interactive');
+    const blowCandleBtn = document.getElementById('blow-candle-btn');
+    const confettiBtn = document.getElementById('confetti-btn');
+    const candleStatusBadge = document.getElementById('candle-status-badge');
+    const flames = document.querySelectorAll('[data-flame]');
+    let isCandleLit = true;
+
+    function toggleCandles() {
+      isCandleLit = !isCandleLit;
+      flames.forEach((flame) => {
+        flame.style.display = isCandleLit ? 'block' : 'none';
+      });
+
+      const rect = cakeInteractive.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 3;
+
+      if (!isCandleLit) {
+        candleStatusBadge.textContent = '🎉 후~!! 생일 축하합니다 김설애 선배님! 소원이 이루어질 거예요! 🎉';
+        candleStatusBadge.classList.add('bg-pink-100', 'border-pink-400');
+        blowCandleBtn.textContent = '🔥 촛불 다시 켜기';
+        launchConfetti(cx, cy, 115);
+      } else {
+        candleStatusBadge.textContent = '✨ 케이크나 버튼을 클릭해 촛불을 불어주세요! ✨';
+        candleStatusBadge.classList.remove('bg-pink-100', 'border-pink-400');
+        blowCandleBtn.textContent = '🕯️ 촛불 불기';
+      }
+    }
+
+    cakeInteractive.addEventListener('click', toggleCandles);
+    cakeInteractive.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCandles();
+      }
+    });
+    blowCandleBtn.addEventListener('click', toggleCandles);
+    confettiBtn.addEventListener('click', () => {
+      launchConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 95);
+    });
+
+    /**
+     * 4. 캐릭터 클릭 시 축하 말풍선 & 하트 이펙트 발생
+     */
+    function spawnFloatingHeart(x, y, emoji = '💕') {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart text-xl sm:text-2xl select-none';
+      heart.textContent = emoji;
+      heart.style.left = `${x - 12}px`;
+      heart.style.top = `${y - 12}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1300);
+    }
+
+    const characterContainer = document.getElementById('character-container');
+    const characterSpeech = document.getElementById('character-speech');
+    const speechMessages = [
+      '설애 선배님 생일 축하해요~! 🎂💕',
+      '맛있는 거 많이 드시고 행복한 금요일 보내세요!! 🍓',
+      '미림의 자랑 설애 선배님 최고!! ✨🎀',
+      '라인후배 예린이가 항상 응원하고 있대요~! 💌💖'
+    ];
+    let speechIndex = 0;
+
+    characterContainer.addEventListener('click', (e) => {
+      speechIndex = (speechIndex + 1) % speechMessages.length;
+      characterSpeech.textContent = speechMessages[speechIndex];
+      characterSpeech.style.transform = 'scale(1.07)';
+      setTimeout(() => {
+        characterSpeech.style.transform = 'scale(1)';
+      }, 180);
+
+      const emojis = ['💕', '🎂', '🍓', '💖', '✨'];
+      for (let i = 0; i < 6; i++) {
+        spawnFloatingHeart(
+          e.clientX + (Math.random() - 0.5) * 80,
+          e.clientY + (Math.random() - 0.5) * 40,
+          emojis[i % emojis.length]
+        );
+      }
+    });
+
+    // 첫 페이지 로드 시 환영 꽃가루 연출
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        launchConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 60);
+      }, 400);
+    });
+  </script>
+</body>
+</html>
